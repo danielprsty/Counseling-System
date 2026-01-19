@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
+use Illuminate\Support\Facades\Session;
 
 class AuthController extends Controller
 {
@@ -25,22 +25,37 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            $role = Auth::user()->role;
-            if ($role === 'admin') {
-                return redirect()->route('dashboard.admin');
-            } elseif ($role === 'guru_bk') {
-                return redirect()->route('dashboard.guru');
-            } else {
-                return redirect()->route('dashboard.siswa');
+            // 🔹 Ambil data user yang sedang login
+            $user = Auth::user();
+
+            // 🔹 Simpan data ke session (bisa disesuaikan dengan kolom tabel user)
+            Session::put('session', [[
+                'id' => $user->id,
+                'nis' => $user->nis,
+                'nama' => $user->nama ?? $user->name ?? 'User',
+                'role' => $user->role ?? 'siswa',
+            ]]);
+
+            // 🔹 Arahkan user ke dashboard
+            
+            if(Session::get('session')[0]['role'] == 'siswa'){
+                    return redirect()->route('daftar-konseling.index')->with('success', 'Login berhasil!');
+            }else{
+                    return redirect()->route('dashboard')->with('success', 'Login berhasil!');
             }
         }
 
-        return back()->withErrors(['nis' => 'NIS atau password salah'])->onlyInput('nis');
+        return back()->withErrors([
+            'nis' => 'NIS atau password salah',
+        ])->onlyInput('nis');
     }
 
     public function logout(Request $request)
     {
         Auth::logout();
+
+        // 🔹 Hapus session custom dan Laravel session
+        Session::forget('session');
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

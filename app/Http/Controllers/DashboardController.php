@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Auth;
+use App\Models\Siswa;
+use App\Models\DataKonseling;
 
 class DashboardController extends Controller
 {
@@ -11,18 +13,27 @@ class DashboardController extends Controller
         $this->middleware('auth');
     }
 
-    public function admin()
+    public function index()
     {
-        return view('pages.dashboard', ['title' => 'Dashboard Admin']);
-    }
+        $user = Auth::user();
+        
 
-    public function guru()
-    {
-        return view('pages.dashboard', ['title' => 'Dashboard Guru BK']);
-    }
+        $totalSiswa = Siswa::count();
+        $totalKonseling = DataKonseling::count();
+        $totalWaiting = DataKonseling::where('status_layanan', 0)->count();
+        $totalDone = DataKonseling::where('status_layanan', 1)->count();
+ 
 
-    public function siswa()
-    {
-        return view('pages.dashboard', ['title' => 'Dashboard Siswa']);
+
+        // 🔹 Kamu bisa kirim data user dan rolenya ke view
+        return view('pages.dashboard', [
+            'total_siswa' => $totalSiswa,
+            'total_konseling' => $totalKonseling,
+            'total_waiting' => $totalWaiting,
+            'total_done' => $totalDone,
+            'title' => 'Dashboard',
+            'user' => $user,
+            'role' => $user->role
+        ]);
     }
 }

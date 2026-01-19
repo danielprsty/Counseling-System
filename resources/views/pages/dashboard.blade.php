@@ -1,74 +1,36 @@
 @extends('layouts.app')
+@section('title', 'Dashboard')
+@section('subtitle', 'Dashboard')
 
 @section('content')
-  <div class="row">
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <div class="card-header p-3 pt-2">
-              <div class="icon icon-lg icon-shape bg-gradient-dark shadow-dark text-center border-radius-xl mt-n4 position-absolute">
-                <i class="material-icons opacity-10">weekend</i>
-              </div>
-              <div class="text-end pt-1">
-                <p class="text-sm mb-0 text-capitalize">Total Konseling</p>
-                <h4 class="mb-0">0</h4>
-              </div>
-            </div>
-            <hr class="dark horizontal my-0">
-            <div class="card-footer p-3">
-              <p class="mb-0"><span class="text-success text-sm font-weight-bolder"></span>Detail</p>
-            </div>
-          </div>
+<div class="row">
+  @php
+    $cards = [
+       ['title' => 'Total Konseling', 'icon' => 'work', 'bg' => 'dark', 'value' => $total_konseling ?? 0, 'detail' => route('daftar-konseling.index')],
+        ['title' => 'Total Siswa', 'icon' => 'person', 'bg' => 'primary', 'value' => $total_siswa ?? 0, 'detail' => route('siswa.index')],
+        ['title' => 'Waiting', 'icon' => 'hourglass_empty', 'bg' => 'success', 'value' => $total_waiting ?? 0, 'detail' => route('daftar-konseling.index')],
+        ['title' => 'Done', 'icon' => 'done_all', 'bg' => 'info', 'value' => $total_done ?? 0, 'detail' => route('daftar-konseling.index')],
+    ];
+  @endphp
+
+  @foreach ($cards as $card)
+  <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-header p-3 pb-2 d-flex justify-content-between align-items-center" style="min-height: 80px;">
+        <div class="icon icon-lg icon-shape bg-gradient-{{ $card['bg'] }} shadow-{{ $card['bg'] }} text-center border-radius-xl">
+          <i class="material-icons opacity-10">{{ $card['icon'] }}</i>
         </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <div class="card-header p-3 pt-2">
-              <div class="icon icon-lg icon-shape bg-gradient-primary shadow-primary text-center border-radius-xl mt-n4 position-absolute">
-                <i class="material-icons opacity-10">person</i>
-              </div>
-              <div class="text-end pt-1">
-                <p class="text-sm mb-0 text-capitalize">Total Siswa</p>
-                <h4 class="mb-0">0</h4>
-              </div>
-            </div>
-            <hr class="dark horizontal my-0">
-            <div class="card-footer p-3">
-              <p class="mb-0"><span class="text-success text-sm font-weight-bolder"></span>Detail</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <div class="card-header p-3 pt-2">
-              <div class="icon icon-lg icon-shape bg-gradient-success shadow-success text-center border-radius-xl mt-n4 position-absolute">
-                <i class="material-icons opacity-10">person</i>
-              </div>
-              <div class="text-end pt-1">
-                <p class="text-sm mb-0 text-capitalize">Waiting</p>
-                <h4 class="mb-0">0</h4>
-              </div>
-            </div>
-            <hr class="dark horizontal my-0">
-            <div class="card-footer p-3">
-              <p class="mb-0"><span class="text-danger text-sm font-weight-bolder"></span>Detail</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-xl-3 col-sm-6">
-          <div class="card">
-            <div class="card-header p-3 pt-2">
-              <div class="icon icon-lg icon-shape bg-gradient-info shadow-info text-center border-radius-xl mt-n4 position-absolute">
-                <i class="material-icons opacity-10">weekend</i>
-              </div>
-              <div class="text-end pt-1">
-                <p class="text-sm mb-0 text-capitalize">Done</p>
-                <h4 class="mb-0">0</h4>
-              </div>
-            </div>
-            <hr class="dark horizontal my-0">
-            <div class="card-footer p-3">
-              <p class="mb-0"><span class="text-success text-sm font-weight-bolder"></span>Detail</p>
-            </div>
-          </div>
+        <div class="text-end">
+          <p class="text-sm mb-0 text-capitalize">{{ $card['title'] }}</p>
+          <h4 class="mb-0">{{ $card['value'] }}</h4>
         </div>
       </div>
+      <hr class="dark horizontal my-0">
+      <div class="card-footer p-3 text-end">
+        <a href="{{ $card['detail'] }}" class="text-sm text-primary font-weight-bolder mb-0">Detail</a>
+      </div>
+    </div>
+  </div>
+  @endforeach
+</div>
 @endsection
